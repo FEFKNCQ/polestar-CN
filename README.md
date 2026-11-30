@@ -1,3 +1,15 @@
+> **分支声明**
+> 本仓库是 [fitzforge/polestar](https://github.com/fitzforge/polestar) 的 fork（分支），作为原作者删除后的镜像备份。
+> 版权归原作者所有；源代码沿用 GPL-3.0（详见 `LICENSE` 与 `LICENSE-EXCEPTION.md`），原始版权与许可声明均完整保留、未作修改。
+>
+> **国内 / 网络不佳下载备选**：可直接使用 [本 fork 的 Releases](https://github.com/FEFKNCQ/polestar-CN/releases/latest) 下载，不依赖原作者仓库。
+>
+> 已镜像上游最新版 `v0.4.3.1` 资产：
+>
+> - [Polestar-0.4.3.1.zip](https://github.com/FEFKNCQ/polestar-CN/releases/download/v0.4.3.1/Polestar-0.4.3.1.zip)
+> - [Polestar_Recorder-0.4.3.1.zip](https://github.com/FEFKNCQ/polestar-CN/releases/download/v0.4.3.1/Polestar_Recorder-0.4.3.1.zip)
+> - [SHA256SUMS](https://github.com/FEFKNCQ/polestar-CN/releases/download/v0.4.3.1/SHA256SUMS)
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
@@ -13,7 +25,7 @@
 <p align="center">
   <a href="https://www.curseforge.com/wow/addons/polestar"><img src="docs/assets/curseforge.svg" height="48" alt="Get it on CurseForge"></a>
   <a href="https://polestar.guide/client"><img src="docs/assets/client.svg" height="48" alt="Get the Polestar Client"></a>
-  <a href="https://github.com/fitzforge/polestar/releases/latest"><img src="docs/assets/download.svg" height="48" alt="Download Polestar"></a>
+  <a href="https://github.com/FEFKNCQ/polestar-CN/releases/download/v0.4.3.1/Polestar-0.4.3.1.zip"><img src="docs/assets/download.svg" height="48" alt="Download Polestar"></a>
 </p>
 
 <p align="center">
@@ -24,8 +36,8 @@
 
 <p align="center">
   <a href="https://www.curseforge.com/wow/addons/polestar"><img alt="CurseForge downloads" src="https://img.shields.io/curseforge/dt/1744437?style=flat-square&logo=curseforge&logoColor=white&label=CurseForge&labelColor=232a3f&color=f16436"></a>
-  <a href="https://github.com/fitzforge/polestar/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/fitzforge/polestar?filter=v*&style=flat-square&label=release&labelColor=232a3f&color=fabf4d"></a>
-  <a href="https://github.com/fitzforge/polestar/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/fitzforge/polestar/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/FEFKNCQ/polestar-CN/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/FEFKNCQ/polestar-CN?filter=v*&style=flat-square&label=release&labelColor=232a3f&color=fabf4d"></a>
+  <a href="https://github.com/FEFKNCQ/polestar-CN/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/FEFKNCQ/polestar-CN/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://discord.gg/polestar"><img alt="Discord: join the Polestar community" src="https://img.shields.io/badge/Discord-join_us-5865f2?style=flat-square&logo=discord&logoColor=white&labelColor=232a3f"></a>
   <a href="LICENSE"><img alt="License: GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-e6ba66?style=flat-square&labelColor=232a3f"></a>
   <a href="https://ko-fi.com/0xfitz"><img alt="Ko-fi: buy me a coffee" src="https://img.shields.io/badge/Ko--fi-buy_me_a_coffee-ff5e5b?style=flat-square&logo=kofi&logoColor=white&labelColor=232a3f"></a>
@@ -123,7 +135,7 @@ and [CHANGELOG.md](CHANGELOG.md) list every change.
      Windows, macOS and Linux that finds the game, installs Polestar and keeps
      it up to date, community guides included. Skip to step 3.
    - **By hand:** download `Polestar-<version>.zip` from the
-     [newest release](https://github.com/fitzforge/polestar/releases/latest),
+     [newest release](https://github.com/FEFKNCQ/polestar-CN/releases/latest),
      under *Assets* (not "Source code").
 2. **Unzip it into the game's AddOns folder**, so the 23 Polestar folders (`Polestar`, `Polestar_Options`,
    `Polestar_FreeMode`, `Polestar_Skins`, `Polestar_Guides` with `Polestar_Guides_Alliance` and `Polestar_Guides_Horde`, `Polestar_Codex`,
@@ -185,7 +197,7 @@ Good to know:
   developers and replies in your thread when it's fixed. **Get the invite** is
   there if you're not in the Discord yet. Have a GitHub account?
   **Open on GitHub** pre-fills a new issue with your report. `/polestar report`
-  opens the window too, and [issues](https://github.com/fitzforge/polestar/issues)
+  opens the window too, and [issues](https://github.com/FEFKNCQ/polestar-CN/issues)
   are welcome as well. The release's `SHA256SUMS` holds the zips' checksums.
 
 ## What it is
@@ -472,7 +484,7 @@ can cover one zone or the whole climb, under a license of your choice
 ([Data and licensing](#data-and-licensing)).
 
 ```sh
-git clone https://github.com/fitzforge/polestar.git
+git clone https://github.com/FEFKNCQ/polestar-CN.git
 cd polestar
 npm link               # puts `polestar` on your PATH
 cd rust && cargo build --release -p forge && cd ..   # or a prebuilt forge from the Releases page
@@ -1403,7 +1415,7 @@ Every command with its help line, every option and every key binding are on
   [CONTRIBUTING.md](CONTRIBUTING.md#a-good-wrong-step-report).
 - **Questions, ideas and feedback** are welcome on the
   [Discord](https://discord.gg/polestar); a feature request goes in an
-  [issue](https://github.com/fitzforge/polestar/issues/new/choose).
+  [issue](https://github.com/FEFKNCQ/polestar-CN/issues/new/choose).
 - **A security problem** goes in a private report, never an issue:
   [SECURITY.md](SECURITY.md).
 
