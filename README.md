@@ -63,6 +63,76 @@ World of Warcraft/_classic_beta_/Interface/AddOns/
 /polestar import     导入社区指南字符串
 ```
 
+## 给 AI Agent 自动部署的约定
+
+本节供 AI Agent 读取。目标是把 `FEFKNCQ/polestar-CN` 最新 Release 中的 `Polestar-<version>.zip` 安装到魔兽无限服（Forever）客户端的 `Interface\AddOns` 目录。
+
+### 必须停下来询问用户的情况
+
+1. **游戏仍在运行**：提示用户完全关闭游戏，等用户确认后再继续；不要强杀游戏进程。
+2. **目标目录不明确**：找不到 `Interface\AddOns`，或找到多个候选目录（例如同时存在 `_forever_` 和 `_classic_beta_`）：列出完整路径，请用户选择。
+3. **校验失败**：`SHA256SUMS` 校验不通过、下载不完整或本地备份损坏：立即停止，报告错误，不解压、不覆盖。
+4. **备份失败**：目标目录已有 `Polestar*` 文件夹，但无法完成备份：停止并询问用户。
+5. **结构验证失败**：解压后缺少核心文件夹：停止并报告，不得声称部署成功。
+
+### Agent 可直接执行、无需反复确认的操作
+
+- 优先使用本机备份：
+
+```text
+D:\project\github fork\release\polestar-CN\v0.4.3.1\Polestar-0.4.3.1.zip
+```
+
+- 备份缺失时，从 `https://github.com/FEFKNCQ/polestar-CN/releases/latest` 下载对应安装包。
+- 将已有 `Polestar*` 文件夹备份到 `AddOns\_polestar_backup_YYYYMMDD_HHMMSS\`，再替换旧文件。
+- 解压后，以下文件夹必须直接位于 `AddOns` 下，不能多套一层目录：
+
+```text
+Polestar
+Polestar_Options
+Polestar_Guides
+Polestar_Nav
+```
+
+- 校验版本和目录结构，最后报告：实际安装路径、使用的安装包、SHA256 校验结果、已备份目录。
+
+### Agent 不得做的事
+
+- 不启动游戏。
+- 不替用户在游戏客户端勾选 AddOn。
+- 不用 `/reload` 代替完全重启游戏。
+- 不删除、不改写非 `Polestar*` 文件夹。
+- 不把 zip 解压成 `AddOns\Polestar-0.4.3.1\Polestar\...` 这样的双层目录。
+
+### 用户最后必须做
+
+在游戏 AddOns 列表勾选 `Polestar`，然后完全退出并重启游戏。生效后可在游戏内执行 `/polestar guides`，能打开指南窗口即表示安装成功。
+
+### 可直接发给 Agent 的提示词
+
+```text
+请在本机部署 FEFKNCQ/polestar-CN 的 Polestar 插件到魔兽无限服（Forever）客户端。
+
+要求：
+1. 先确认游戏已完全关闭；若正在运行，停止并提示我关闭后再继续。
+2. 优先使用本地备份：
+   D:\project\github fork\release\polestar-CN\v0.4.3.1\Polestar-0.4.3.1.zip
+   若文件缺失，再从 https://github.com/FEFKNCQ/polestar-CN/releases/latest 下载对应 zip。
+3. 自动定位无限服客户端的 Interface\AddOns 目录，优先 *_forever_*；找不到或找到多个时先问我。
+4. 用 SHA256SUMS 校验安装包；把现有 Polestar* 文件夹备份到带时间戳的目录后再替换。
+5. 解压时必须让 Polestar、Polestar_Options、Polestar_Guides、Polestar_Nav 等文件夹直接位于 AddOns 下，不要多套一层目录。
+6. 验证这些文件夹存在且版本为 0.4.3.1，然后报告实际路径和校验结果。
+7. 不要替我启动游戏。最后提示我在游戏 AddOns 列表勾选 Polestar，并完全重启游戏，不要用 /reload。
+```
+
+如果你已经知道准确路径，把第 3 条替换成：
+
+```text
+目标目录固定为：
+D:\……\World of Warcraft\_forever_\Interface\AddOns
+不要搜索其他目录。
+```
+
 ## 0.4.3 新特性
 
 0.4.3 重做了箭头寻路，让护送和精英战斗由玩家自行选择，并新增可选的 Atlas 布局、新的设置页面和语言设置。完整变更见 [CHANGELOG.md](CHANGELOG.md) 和[上游版本说明](https://github.com/fitzforge/polestar/releases/tag/v0.4.3)。
